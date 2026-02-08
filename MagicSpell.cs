@@ -62,7 +62,44 @@ string SpellJournal::journal = "";
 
 void counterspell(Spell *spell) {
 
-  /* Enter your code here */
+    // Cek spell spesifik dulu
+    if (Fireball* f = dynamic_cast<Fireball*>(spell)) {
+        f->revealFirepower();
+        return;
+    }
+    if (Frostbite* f = dynamic_cast<Frostbite*>(spell)) {
+        f->revealFrostpower();
+        return;
+    }
+    if (Thunderstorm* t = dynamic_cast<Thunderstorm*>(spell)) {
+        t->revealThunderpower();
+        return;
+    }
+    if (Waterbolt* w = dynamic_cast<Waterbolt*>(spell)) {
+        w->revealWaterpower();
+        return;
+    }
+
+    // Kalau generic spell LCS
+    string s = spell->revealScrollName();
+    string t = SpellJournal::read();
+
+    int n = s.size();
+    int m = t.size();
+
+    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            if (s[i - 1] == t[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+
+    cout << dp[n][m] << endl;
 
 }
 
